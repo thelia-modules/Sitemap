@@ -38,7 +38,7 @@ class Sitemap extends BaseModule
 
     const DEFAULT_FREQUENCY_UPDATE = 'weekly';
 
-    public function postActivation(ConnectionInterface $con = null): void
+    public function postActivation(?ConnectionInterface $con = null): void
     {
         if (!self::getConfigValue('is_initialized',null)){
             $database = new Database($con->getWrappedConnection());
@@ -48,7 +48,7 @@ class Sitemap extends BaseModule
     }
 
 
-    public function update($currentVersion, $newVersion, ConnectionInterface $con = null): void
+    public function update($currentVersion, $newVersion, ?ConnectionInterface $con = null): void
     {
         $finder = (new Finder)
             ->files()
